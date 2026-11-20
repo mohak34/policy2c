@@ -1,5 +1,5 @@
 [project]
-name = "regula"
+name = "policy2c"
 version = "0.1.0"
 description = "Export PyTorch RL policies to dependency-free C99 for microcontrollers, verified against PyTorch."
 readme = "README.md"
@@ -13,7 +13,7 @@ dependencies = [
 ]
 
 [project.scripts]
-regula = "regula.cli:main"
+policy2c = "policy2c.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.12.11,<0.13.0"]

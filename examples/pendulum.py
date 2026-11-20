@@ -18,7 +18,7 @@ from stable_baselines3.common.running_mean_std import RunningMeanStd
 from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
 from torch import nn
 
-from regula import CPolicy, Policy, export, sample_obs, table, verify
+from policy2c import CPolicy, Policy, export, sample_obs, table, verify
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "out"

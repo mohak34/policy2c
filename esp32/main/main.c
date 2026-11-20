@@ -1,4 +1,4 @@
-/* Times policy_forward on the target. Replace policy.c/policy.h with any regula export. */
+/* Times policy_forward on the target. Replace policy.c/policy.h with any policy2c export. */
 #include <stdint.h>
 #include <stdio.h>
 

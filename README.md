@@ -1,10 +1,10 @@
-# regula
+# policy2c
 
 Turn a trained PyTorch RL policy into one dependency-free C99 file pair for a microcontroller, and prove the C matches PyTorch.
 
 One command handles what real RL policies carry around the network: observation normalization and clipping (e.g. SB3 `VecNormalize`), the MLP itself (`Linear`, `ReLU`, `Tanh`, `ELU`), and action scaling and clamping. It then compiles the generated C with the host gcc, runs it next to PyTorch on random and recorded observations, and prints the error and the flash/RAM cost.
 
-General converters (TFLite Micro, onnx2c, emlearn, nn4mc) take a model through ONNX, TFLite or Keras and leave normalization, action scaling and checking the result to you. regula only does small MLP policies and does that end to end.
+General converters (TFLite Micro, onnx2c, emlearn, nn4mc) take a model through ONNX, TFLite or Keras and leave normalization, action scaling and checking the result to you. policy2c only does small MLP policies and does that end to end.
 
 ## Install
 
@@ -17,13 +17,13 @@ Needs `gcc` and `size` (binutils) on the host for `--verify`.
 ## Use
 
 ```sh
-uv run regula export policy.pt -o out/ [--int8] [--verify] [--obs recorded.npy]
+uv run policy2c export policy.pt -o out/ [--int8] [--verify] [--obs recorded.npy]
 ```
 
-`policy.pt` is either a bare `torch.save(nn.Sequential(...))` or a `regula.Policy` saved with `.save()`:
+`policy.pt` is either a bare `torch.save(nn.Sequential(...))` or a `policy2c.Policy` saved with `.save()`:
 
 ```python
-from regula import Policy
+from policy2c import Policy
 
 Policy(
     net,  # nn.Sequential of Linear / ReLU / Tanh / ELU
@@ -91,7 +91,7 @@ Sizes come from `size -A` on a host `gcc -Os` object. Weight and buffer bytes ar
 `esp32/` is an ESP-IDF project that runs `policy_forward` 1000 times and prints microseconds per call. It ships with the float32 Pendulum policy; swap in any export:
 
 ```sh
-uv run regula export policy.pt -o esp32/main --int8
+uv run policy2c export policy.pt -o esp32/main --int8
 cd esp32 && idf.py set-target esp32 build flash monitor
 ```
 

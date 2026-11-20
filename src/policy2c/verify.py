@@ -8,7 +8,7 @@ import numpy as np
 import numpy.typing as npt
 import torch
 
-from regula.policy import Policy
+from policy2c.policy import Policy
 
 CFLAGS = ["-std=c99", "-Wall", "-Wextra", "-Wpedantic", "-Werror"]
 F32 = npt.NDArray[np.float32]

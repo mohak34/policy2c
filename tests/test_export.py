@@ -4,8 +4,8 @@ import pytest
 import torch
 from torch import nn
 
-from regula import CPolicy, Policy, export, sample_obs
-from regula.verify import compare
+from policy2c import CPolicy, Policy, export, sample_obs
+from policy2c.verify import compare
 
 FLOAT_TOL = 1e-5  # absolute; float32 accumulation order differs from PyTorch's
 INT8_TOL = 0.02  # max error as a fraction of the output range
