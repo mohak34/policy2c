@@ -14,6 +14,7 @@ import numpy as np
 import numpy.typing as npt
 import torch
 from stable_baselines3 import SAC
+from stable_baselines3.common.running_mean_std import RunningMeanStd
 from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
 from torch import nn
 
@@ -40,6 +41,7 @@ def to_policy(model: SAC, env: VecNormalize) -> Policy:
     assert isinstance(space, gym.spaces.Box)
     low, high = torch.as_tensor(space.low), torch.as_tensor(space.high)
     rms = env.obs_rms
+    assert isinstance(rms, RunningMeanStd), "dict observation spaces are not supported"
     return Policy(
         net,
         obs_mean=torch.as_tensor(rms.mean, dtype=torch.float32),
