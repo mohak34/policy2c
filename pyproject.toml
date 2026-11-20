@@ -1,0 +1,45 @@
+[project]
+name = "regula"
+version = "0.1.0"
+description = "Export PyTorch RL policies to dependency-free C99 for microcontrollers, verified against PyTorch."
+readme = "README.md"
+authors = [
+    { name = "mohak34", email = "mohaks0408@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.5.5",
+    "torch>=2.15.0",
+]
+
+[project.scripts]
+regula = "regula.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.11,<0.13.0"]
+build-backend = "uv_build"
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+    "ty>=0.0.107",
+]
+examples = [
+    "gymnasium>=1.4.0",
+    "stable-baselines3>=2.9.2",
+]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ANN", "RUF"]
