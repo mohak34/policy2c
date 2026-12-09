@@ -1,4 +1,5 @@
-/* Times policy_forward on the target. Replace policy.c/policy.h with any policy2c export. */
+/* Times policy_forward on the target. Swap in another policy with:
+   uv run policy2c export policy.pt -o esp32/main */
 #include <stdint.h>
 #include <stdio.h>
 

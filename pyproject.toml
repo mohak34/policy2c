@@ -1,8 +1,10 @@
 [project]
 name = "policy2c"
-version = "0.1.0"
+version = "0.2.0"
 description = "Export PyTorch RL policies to dependency-free C99 for microcontrollers, verified against PyTorch."
 readme = "README.md"
+license = "MIT"
+keywords = ["reinforcement-learning", "pytorch", "microcontroller", "embedded", "c99", "quantization", "esp32"]
 authors = [
     { name = "mohak34", email = "mohaks0408@gmail.com" }
 ]
@@ -11,6 +13,9 @@ dependencies = [
     "numpy>=2.5.5",
     "torch>=2.15.0",
 ]
+
+[project.urls]
+Repository = "https://github.com/mohak34/policy2c"
 
 [project.scripts]
 policy2c = "policy2c.cli:main"

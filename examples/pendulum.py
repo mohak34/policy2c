@@ -1,4 +1,4 @@
-"""Train SAC on Pendulum-v1, export it to C (float32 and int8), verify, and fly it closed loop.
+"""Train SAC on Pendulum-v1, export it to C (float32 and int8), verify, and run it closed loop.
 
 uv run --group examples python examples/pendulum.py
 """
